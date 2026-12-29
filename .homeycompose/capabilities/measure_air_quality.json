@@ -1,0 +1,9 @@
+{
+  "type": "number",
+  "title": { "en": "Air quality index", "da": "Luftkvalitetsindeks" },
+  "units": { "en": "AQI", "da": "AQI" },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true
+}

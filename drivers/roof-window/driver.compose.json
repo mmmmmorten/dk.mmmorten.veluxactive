@@ -1,0 +1,75 @@
+{
+  "name": {
+    "en": "VELUX roof window",
+    "da": "VELUX ovenlysvindue"
+  },
+  "class": "windowcoverings",
+  "capabilities": [
+    "windowcoverings_set",
+    "windowcoverings_state"
+  ],
+  "images": {
+    "small": "/drivers/roof-window/assets/images/small.png",
+    "large": "/drivers/roof-window/assets/images/large.png",
+    "xlarge": "/drivers/roof-window/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "title": {
+          "en": "Log in to your VELUX account",
+          "da": "Log ind på din VELUX-konto"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "title": {
+          "en": "Log in to your VELUX account",
+          "da": "Log ind på din VELUX-konto"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    }
+  ]
+}

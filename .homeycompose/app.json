@@ -1,0 +1,80 @@
+{
+  "id": "dk.mmmorten.veluxactive",
+  "version": "1.0.0",
+  "compatibility": ">=8.0.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "VELUX ACTIVE",
+    "da": "VELUX ACTIVE"
+  },
+  "description": {
+    "en": "Fresh air from above, on your schedule",
+    "da": "Frisk luft fra oven, når det passer dig"
+  },
+  "category": "climate",
+  "brandColor": "#EE0000",
+  "author": {
+    "name": "Morten"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Niek van der Maas (ha-velux-active, MIT)"
+      }
+    ]
+  },
+  "tags": {
+    "en": [
+      "velux",
+      "roof window",
+      "window",
+      "blinds",
+      "shutter",
+      "ventilation",
+      "climate sensor",
+      "temperature",
+      "co2"
+    ],
+    "da": [
+      "velux",
+      "ovenlysvindue",
+      "vindue",
+      "gardin",
+      "skodde",
+      "ventilation",
+      "klimasensor",
+      "temperatur",
+      "co2"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "login": {
+      "method": "POST",
+      "path": "/login"
+    },
+    "pairGateway": {
+      "method": "POST",
+      "path": "/pair-gateway"
+    },
+    "forget": {
+      "method": "POST",
+      "path": "/forget"
+    }
+  },
+  "homepage": "https://github.com/mmmmmorten/dk.mmmorten.veluxactive",
+  "support": "https://github.com/mmmmmorten/dk.mmmorten.veluxactive/issues",
+  "source": "https://github.com/mmmmmorten/dk.mmmorten.veluxactive"
+}

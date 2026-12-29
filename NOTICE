@@ -1,0 +1,8 @@
+This Homey app ports protocol logic (gateway Netcom pairing,
+HMAC-SHA512 window-command signing, and VELUX cloud API usage) from
+Niek/ha-velux-active, a Home Assistant integration licensed under the
+MIT License (Copyright (c) 2026 Niek van der Maas). See LICENSE.
+
+It is an unofficial community app. Not affiliated with or endorsed by
+VELUX, Netatmo, or Athom (Homey). VELUX and VELUX ACTIVE are trademarks
+of their respective owners.

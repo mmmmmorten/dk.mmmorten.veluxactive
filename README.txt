@@ -1,0 +1,3 @@
+Bring fresh air into your home automatically. This app lets Homey open, close, stop and position your VELUX roof windows, blinds and shutters and keep an eye on temperature, humidity, CO2, light and air quality from the indoor climate sensor, so you can air out the bedroom in the morning, shade the living room on a sunny afternoon, and close everything when you leave the house or rain is on the way.
+
+Roof windows need a one-time pairing with your VELUX ACTIVE gateway (KIX 300) in the app settings: press the gateway button when its LED blinks green, and Homey retrieves the signing keys over your local network. Blinds and shutters work right after logging in. This is an unofficial community app and is not affiliated with VELUX.

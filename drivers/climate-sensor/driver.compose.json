@@ -1,0 +1,87 @@
+{
+  "name": {
+    "en": "VELUX indoor climate sensor",
+    "da": "VELUX indendørs klimasensor"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "measure_temperature",
+    "measure_humidity",
+    "measure_co2",
+    "measure_luminance",
+    "measure_air_quality",
+    "measure_battery",
+    "alarm_battery"
+  ],
+  "images": {
+    "small": "/drivers/climate-sensor/assets/images/small.png",
+    "large": "/drivers/climate-sensor/assets/images/large.png",
+    "xlarge": "/drivers/climate-sensor/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "title": {
+          "en": "Log in to your VELUX account",
+          "da": "Log ind på din VELUX-konto"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "title": {
+          "en": "Log in to your VELUX account",
+          "da": "Log ind på din VELUX-konto"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    }
+  ],
+  "energy": {
+    "batteries": [
+      "AA",
+      "AA",
+      "AA"
+    ]
+  }
+}

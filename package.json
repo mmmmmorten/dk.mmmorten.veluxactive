@@ -1,0 +1,13 @@
+{
+  "name": "dk.mmmorten.veluxactive",
+  "version": "1.0.0",
+  "description": "Homey app for VELUX ACTIVE roof windows, blinds and shutters (open, close, position)",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

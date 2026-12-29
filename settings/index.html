@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { font-family: sans-serif; padding: 16px; }
+    label { display: block; margin: 12px 0 4px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin: 12px 8px 0 0; padding: 10px 16px; }
+    .warn { background: #fff3cd; border: 1px solid #e0c36a; padding: 10px; border-radius: 6px; }
+    #status { white-space: pre-wrap; background: #f4f4f4; padding: 10px; border-radius: 6px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>VELUX ACTIVE</h1>
+  <p>Open, close and position VELUX roof windows, blinds and shutters, and read the indoor climate sensor, from Homey
+     (VELUX ACTIVE with NETATMO, KIX 300). Unofficial app, not affiliated with VELUX.
+     / Åbn, luk og indstil VELUX ovenlysvinduer, gardiner og skodder, og aflæs den indendørs klimasensor, fra Homey.
+     Uofficiel app, ikke tilknyttet VELUX.</p>
+  <p class="warn">Warning: An open roof window can let in rain and is a security risk
+     when the house is empty. Test while you are at home and keep an eye on the weather.
+     The window's rain sensor still limits opening in rain, but do not rely on it alone.
+     / Advarsel: Et åbent ovenlysvindue kan give regn ind og er en sikkerhedsrisiko,
+     hvis huset er tomt. Test, mens du er hjemme, og hold øje med vejret.
+     Regnsensoren begrænser stadig åbning i regn, men stol ikke på den alene.</p>
+
+  <h2>1. Log in / Log ind</h2>
+  <label for="username">VELUX e-mail</label>
+  <input id="username" type="email" autocomplete="username" />
+  <label for="password">VELUX password / adgangskode</label>
+  <input id="password" type="password" autocomplete="current-password" />
+  <button id="login">Log in / Log ind</button>
+
+  <h2>2. Pair gateway / Par gateway</h2>
+  <p>Required to <b>open</b> roof windows (blinds and shutters work without pairing).
+     Stand next to the gateway with your phone before you press the button below.
+     When the gateway LED blinks <b>green</b>, briefly press the physical button on
+     the gateway, then wait for the slow <b>white</b> pulse. The app then retrieves
+     the signing keys over your local network. Homey and the gateway must be on the
+     same local network. If you have several gateways, pair each one separately.
+     / Nødvendigt for at <b>åbne</b> ovenlysvinduer (gardiner og skodder virker uden
+     parring). Stå ved gatewayen med telefonen, før du trykker på knappen herunder.
+     Når LED'en blinker <b>grønt</b>, trykker du kort på knappen på gatewayen og
+     venter på den langsomme <b>hvide</b> puls. Homey og gatewayen skal være på
+     samme lokale netværk. Har du flere gateways, parres de én ad gangen.</p>
+  <label for="gateway">Gateway</label>
+  <select id="gateway"></select>
+  <label for="host">Gateway IP address (only if auto-discovery fails /
+    kun hvis automatisk fund fejler)</label>
+  <input id="host" type="text" placeholder="e.g. 192.168.1.42" />
+  <button id="pair">Pair gateway / Par gateway</button>
+
+  <h2>3. Add devices / Tilføj enheder</h2>
+  <p>Go to Devices, tap +, choose VELUX ACTIVE, then roof window or blind/shutter.
+     / Gå til Enheder, tryk på +, vælg VELUX ACTIVE og derefter ovenlysvindue
+     gardin/skodde eller indendørs klimasensor.</p>
+
+  <button id="forget">Forget login and keys / Glem login og nøgler</button>
+  <div id="status">…</div>
+
+  <script type="text/javascript">
+    function showStatus(status) {
+      var el = document.getElementById('status');
+      if (!status) { el.textContent = '…'; return; }
+      var lines = [];
+      lines.push('Logged in / Logget ind: '
+        + (status.configured ? 'yes (' + status.username + ')' : 'no'));
+      lines.push('Gateway paired / Gateway parret: ' + (status.paired ? 'yes' : 'no'));
+      if (status.pairing) {
+        lines.push('Pairing in progress: press the gateway button when the LED '
+          + 'blinks green, then wait for the slow white pulse… '
+          + '/ Parring i gang: tryk på gateway-knappen ved grønt blink…');
+      }
+      if (status.pairingError) {
+        lines.push('Pairing error / Parringsfejl: ' + status.pairingError);
+      }
+      if (status.error) lines.push('Error / Fejl: ' + status.error);
+      var gatewaySelect = document.getElementById('gateway');
+      var selected = gatewaySelect.value;
+      gatewaySelect.innerHTML = '';
+      (status.homes || []).forEach(function (home) {
+        lines.push('Home / Hjem: ' + home.name);
+        (home.gateways || []).forEach(function (g) {
+          lines.push('  Gateway: ' + g.name + (g.paired ? ' (paired / parret)' : ''));
+          var option = document.createElement('option');
+          option.value = g.id;
+          option.textContent = home.name + ' — ' + g.name
+            + (g.paired ? ' (paired / parret)' : '');
+          gatewaySelect.appendChild(option);
+        });
+        (home.sensors || []).forEach(function (sensor) {
+          lines.push('  - ' + sensor.name + ' (climate sensor / klimasensor'
+            + (sensor.roomName ? ', ' + sensor.roomName : '') + ')');
+        });
+        (home.covers || []).forEach(function (c) {
+          lines.push('  - ' + c.name
+            + (c.isWindow ? ' (roof window / ovenlysvindue)' : ' (blind/shutter / gardin/skodde)'));
+        });
+      });
+      if (selected) gatewaySelect.value = selected;
+      el.textContent = lines.join('\n');
+      if (status.username) document.getElementById('username').value = status.username;
+      if (status.gatewayHost && !document.getElementById('host').value) {
+        document.getElementById('host').value = status.gatewayHost;
+      }
+    }
+    var pollTimer = null;
+    function pollStatus() {
+      Homey.api('GET', '/status', null, function (err, result) {
+        if (err) return;
+        showStatus(result);
+        if (result && result.pairing) pollTimer = setTimeout(pollStatus, 3000);
+      });
+    }
+    function call(method, path, body, busyText) {
+      var el = document.getElementById('status');
+      el.textContent = busyText;
+      Homey.api(method, path, body, function (err, result) {
+        if (err) { el.textContent = 'Error / Fejl: ' + (err.message || err); return; }
+        showStatus(result);
+        if (result && result.pairing) {
+          clearTimeout(pollTimer);
+          pollTimer = setTimeout(pollStatus, 3000);
+        }
+      });
+    }
+    function onHomeyReady(Homey) {
+      Homey.ready();
+      call('GET', '/status', null, 'Loading status… / Henter status…');
+      document.getElementById('login').addEventListener('click', function () {
+        call('POST', '/login', {
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value,
+        }, 'Logging in… / Logger ind…');
+      });
+      document.getElementById('pair').addEventListener('click', function () {
+        call('POST', '/pair-gateway', {
+          host: document.getElementById('host').value,
+          gatewayId: document.getElementById('gateway').value,
+        }, 'Pairing gateway: press the gateway button when the LED blinks green… '
+          + '(can take up to 90 seconds) / Parrer gateway…');
+      });
+      document.getElementById('forget').addEventListener('click', function () {
+        call('POST', '/forget', {}, 'Deleting… / Sletter…');
+      });
+    }
+  </script>
+</body>
+</html>

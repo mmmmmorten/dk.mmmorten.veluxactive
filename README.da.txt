@@ -1,0 +1,3 @@
+Få frisk luft ind i hjemmet helt automatisk. Med denne app kan Homey åbne, lukke, stoppe og indstille dine VELUX ovenlysvinduer, gardiner og skodder og holde øje med temperatur, luftfugtighed, CO2, lys og luftkvalitet fra den indendørs klimasensor, så du kan lufte ud i soveværelset om morgenen, skærme for solen i stuen om eftermiddagen og lukke det hele, når du forlader huset, eller regnen er på vej.
+
+Ovenlysvinduer kræver en engangsparring med din VELUX ACTIVE-gateway (KIX 300) i appens indstillinger: Tryk på gateway-knappen, når LED'en blinker grønt, så henter Homey signeringsnøglerne over dit lokale netværk. Gardiner og skodder virker med det samme efter login. Dette er en uofficiel community-app, som ikke er tilknyttet VELUX.
